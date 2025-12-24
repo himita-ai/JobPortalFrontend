@@ -1,0 +1,42 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p>Join the job portal</p>
+
+   <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+  <input
+    type="text"
+    placeholder="Full Name"
+    formControlName="FullName" />
+
+  <input
+    type="email"
+    placeholder="Email"
+    formControlName="Email" />
+
+  <input
+    type="password"
+    placeholder="Password"
+    formControlName="Password" />
+
+  <input
+    type="text"
+    placeholder="Phone"
+    formControlName="Phone" />
+
+  <select  formControlName="UserType" class="input-field">
+    <option value="">Select User Type</option>
+    <option value="JobSeeker">Job Seeker</option>
+    <option value="Employer">Employer</option>
+  </select>
+
+  <button type="submit">Sign Up</button>
+</form>
+
+    <p class="switch">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>

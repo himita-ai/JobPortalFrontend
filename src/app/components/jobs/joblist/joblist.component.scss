@@ -1,0 +1,61 @@
+/* Full-page job container */
+.jobcontainer {
+  min-height: 100vh; /* full viewport height */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center horizontally */
+  justify-content: flex-start; /* start from top, adjust with padding */
+  padding: 60px 20px;
+  border-radius: 0; /* full width, no corner rounding */
+  color: #fff;
+  background: linear-gradient(120deg, #667eea, #764ba2);
+  box-sizing: border-box;
+}
+.row {
+  
+  flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+  /* center cards horizontally */
+
+  gap: 20px; /* space between cards */
+
+ /* container width limit */
+}
+
+
+
+.jobcard {
+  flex: 1 1 300px; /* responsive: min width 300px, grow to fill space */
+  max-width: 350px;
+  background-color: #ffffff;
+  color: #333;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Card footer */
+.jobcard .card-footer {
+  background: transparent;
+  border-top: none;
+  text-align: right;
+}
+
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .jobcontainer {
+    padding: 40px 10px;
+  }
+  .jobcard {
+    max-width: 100%;
+    padding: 20px;
+  }
+}

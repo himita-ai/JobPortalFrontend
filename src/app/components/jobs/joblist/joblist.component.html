@@ -1,0 +1,84 @@
+<!-- <div class="jobcontainer mt-4">
+  <h2 class="mb-4 text-light">Available Jobs</h2>
+
+  <div *ngIf="loading" class="text-center">
+    Loading jobs...
+  </div>
+
+  <div class="row">
+    <div class="col-12 mb-3" *ngFor="let job of jobs">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5>{{ job.jobTitle }}</h5>
+
+          <p>
+            <strong>Location:</strong> {{ job.location }} <br>
+            <strong>Salary:</strong> {{ job.salary }} <br>
+            <strong>Type:</strong> {{ job.jobType }}
+          </p>
+        </div>
+
+        <div class="card-footer text-end">
+          <button
+            class="btn btn-primary btn-sm"
+            (click)="onApply(job.jobId)">
+            Apply Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">JobPortal</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Search bar -->
+      <form class="d-flex ms-auto me-3" (ngSubmit)="onSearch()">
+        <input class="form-control me-2" type="search" placeholder="Search jobs..." [(ngModel)]="searchTerm" name="search">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+
+      <!-- Login/Signup buttons -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <button class="btn btn-outline-light me-2" (click)="onLogin()">Login</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-light" (click)="onSignup()">Signup</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Job Listings -->
+<div class="jobcontainer">
+  <h2 class="mb-4 text-light">Available Jobs</h2>
+
+  <div *ngIf="loading" class="text-center mb-4">
+    Loading jobs...
+  </div>
+ <div class="row"> <div class="col-12 mb-3"
+
+  *ngFor="let job of filteredJobs" class="jobcard card shadow-sm">
+    <div class="card-body">
+      <h4>{{ job.jobTitle }}</h4>
+      <p>
+        <strong>Location:</strong> {{ job.location }} <br>
+        <strong>Salary:</strong> {{ job.salary }} <br>
+        <strong>Type:</strong> {{ job.jobType }}
+      </p>
+    </div>
+    <div class="card-footer">
+      <button class="btn btn-primary btn-sm" (click)="onApply(job.jobId)">Apply Now</button>
+    </div>
+  </div>
+  </div>
+</div>

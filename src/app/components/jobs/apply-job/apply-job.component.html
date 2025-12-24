@@ -1,0 +1,47 @@
+<div class="upload-page">
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow p-4 upload-card">
+      <h4 class="text-center mb-4">Upload Resume & Details</h4>
+
+      <form (ngSubmit)="submit()">
+        <input
+          type="file"
+          class="form-control mb-3"
+          (change)="onFileChange($event)"
+          required
+        />
+
+        <input
+          type="text"
+          class="form-control mb-3"
+          placeholder="Skills"
+          [(ngModel)]="model.skills"
+          name="skills"
+          required
+        />
+
+        <input
+          type="number"
+          class="form-control mb-3"
+          placeholder="Experience (years)"
+          [(ngModel)]="model.experience"
+          name="experience"
+          required
+        />
+
+        <input
+          type="text"
+          class="form-control mb-3"
+          placeholder="Location"
+          [(ngModel)]="model.location"
+          name="location"
+          required
+        />
+
+        <button class="btn btn-primary w-100" type="submit">
+          Upload & Apply
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
